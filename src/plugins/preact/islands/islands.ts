@@ -1,5 +1,5 @@
 import type { ComponentType } from "preact";
-import { pathToFileURL } from "node:url";
+import path from "node:path";
 import { createIdGenerator } from "../../../shared/lib/id/id.ts";
 
 const id = createIdGenerator();
@@ -41,7 +41,7 @@ export const filterIslandsFiles = (paths: string[]): string[] => {
 };
 
 export function replaceIsland(islandPath: string, module: object): void {
-  const modulePath = pathToFileURL(islandPath).href;
+  const modulePath = path.resolve(islandPath).replaceAll("\\", "/");
   current.islands = current.islands.filter(
     (island) => island.modulePath !== modulePath,
   );

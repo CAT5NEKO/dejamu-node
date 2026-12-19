@@ -35,7 +35,7 @@ export const PostCssPlugin = (
           async (args) => {
             const rawStyle = await DejamuContext.current.features.fs
               .readTextFile(args.path);
-            const result = await processor.process(rawStyle);
+            const result = await processor.process(rawStyle, { from: args.path });
             return {
               contents: result.css,
               loader: "copy",

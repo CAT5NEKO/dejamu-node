@@ -8,7 +8,7 @@ export default function Home() {
       </Head>
       <h1>Hello, Dejamu</h1>
       <p>
-        <a href="./about/">About</a>
+        <a href="./about.html">About</a>
       </p>
     </main>
   );

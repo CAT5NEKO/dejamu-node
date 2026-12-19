@@ -40,6 +40,7 @@ export class DejamuContext {
   readonly paths: ProjectPaths;
   readonly features: IContextFeatures;
   readonly tasks = new AsyncTaskQueue();
+  readonly additionalEntryPoints = new Set<string>();
 
   private esbuildPlugins: EsbuildPlugin[];
   private dejamuPlugins: DejamuPluginBase[];
@@ -131,6 +132,11 @@ export class DejamuContext {
     }
   }
 
+  addEntryPoint(relativePath: string): void {
+    this.additionalEntryPoints.add(relativePath);
+    this.esbuildOption = undefined;
+  }
+
   resolvePageOutput(sourcePath: string, outputFileName?: string): PageOutput {
     return resolvePageOutput(this.paths, sourcePath, outputFileName);
   }
@@ -145,6 +151,7 @@ export class DejamuContext {
         this.config,
         this.esbuildPlugins,
         this.paths.rootDir,
+        Array.from(this.additionalEntryPoints),
       );
     }
     return this.esbuildOption;

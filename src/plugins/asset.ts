@@ -6,7 +6,6 @@ export {
   handleRelativePath,
   initializeAssets as initAssets,
   initializeAssets,
-  joinPublicUrl,
   publicUrl,
   waitForAllCopyTasks,
 } from "./asset-bridge.ts";

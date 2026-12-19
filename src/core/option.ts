@@ -11,8 +11,12 @@ import { toPosixPath } from "./paths.ts";
 async function collectEntryPoints(
   config: Config,
   rootDir: string,
+  additionalEntryPoints: string[],
 ): Promise<string[]> {
   const entries = new Set<string>();
+  for (const entry of additionalEntryPoints) {
+    entries.add(entry);
+  }
   const regexPatterns = config.entryPoints.filter(
     (entry): entry is RegExp => entry instanceof RegExp,
   );
@@ -44,8 +48,13 @@ export async function getOption(
   config: Config,
   plugins: EsbuildPlugin[],
   rootDir: string,
+  additionalEntryPoints: string[] = [],
 ): Promise<BuildOptions> {
-  const entryPoints = await collectEntryPoints(config, rootDir);
+  const entryPoints = await collectEntryPoints(
+    config,
+    rootDir,
+    additionalEntryPoints,
+  );
   const outDir = config.outDir ?? ".out";
 
   return {

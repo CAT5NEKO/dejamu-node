@@ -1,10 +1,10 @@
-export type { ComponentChild, ComponentChildren } from "preact";
+import type { ComponentChild, ComponentChildren } from "preact";
 
 export interface HeadProps {
-  children: import("preact").ComponentChildren;
+  children: ComponentChildren;
 }
 
-let headChildren: import("preact").ComponentChild[] = [];
+let headChildren: ComponentChild[] = [];
 
 export const getHeadChildren = () => {
   const result = headChildren;
@@ -12,9 +12,7 @@ export const getHeadChildren = () => {
   return result;
 };
 
-export const appendHead = (
-  children: import("preact").ComponentChildren,
-) => {
+export const appendHead = (children: ComponentChildren) => {
   headChildren.push(children);
 };
 

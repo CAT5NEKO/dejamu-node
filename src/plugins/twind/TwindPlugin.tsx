@@ -16,7 +16,7 @@ export function TwindPlugin(
   {
     styles = [],
     config: configPathPattern = "./twind.config.{ts,js,tsx,jsx}",
-  }: TwindPluginConfig,
+  }: TwindPluginConfig = {},
 ): DejamuPlugin {
   let configPath = "";
   let config: TwindConfig | undefined;

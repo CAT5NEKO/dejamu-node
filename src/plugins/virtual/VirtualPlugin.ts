@@ -130,6 +130,13 @@ export function VirtualPlugin(entries: VirtualFile[]): DejamuPlugin {
         }
         isPatched = true;
         const context = DejamuContext.current;
+        for (const virtualPath of files.keys()) {
+          const relative = path.relative(context.paths.rootDir, virtualPath)
+            .replaceAll("\\", "/");
+          if (!relative.startsWith("..") && !path.isAbsolute(relative)) {
+            context.addEntryPoint(relative);
+          }
+        }
         const currentDriver = context.features.fs.driver;
         context.features.fs.driver = new VirtualFileSystemDriver(
           files,
@@ -140,11 +147,8 @@ export function VirtualPlugin(entries: VirtualFile[]): DejamuPlugin {
           plugin: {
             name: "VirtualPlugin",
             setup(build) {
-              build.onResolve({ filter: /.*/, namespace: "file" }, (args) => {
-                if (
-                  args.kind !== "entry-point" ||
-                  args.namespace !== "file"
-                ) {
+              build.onResolve({ filter: /.*/, namespace: "" }, (args) => {
+                if (args.kind !== "entry-point") {
                   return undefined;
                 }
                 const resolved = path.resolve(
@@ -154,10 +158,15 @@ export function VirtualPlugin(entries: VirtualFile[]): DejamuPlugin {
                 if (!files.has(resolved)) {
                   return undefined;
                 }
-                return {
-                  path: resolved,
-                  namespace: "VirtualPlugin",
-                };
+                const relative = path.relative(
+                  context.paths.rootDir,
+                  resolved,
+                ).replaceAll("\\", "/");
+                return build.resolve(`./${relative}`, {
+                  kind: "entry-point",
+                  namespace: "file",
+                  resolveDir: context.paths.rootDir,
+                });
               });
               build.onLoad(
                 { filter: /.*/, namespace: "VirtualPlugin" },

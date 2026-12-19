@@ -88,15 +88,32 @@ export async function transformModule(
             return undefined;
           }
           const localPath = isLocalSpecifier(args.path, args.resolveDir);
-          if (!localPath || !isInProject(localPath)) {
+          if (localPath) {
+            if (!isInProject(localPath)) {
+              return undefined;
+            }
+            dependencies.push(localPath);
+            const resolved = await resolveDependency(localPath);
+            return {
+              path: resolved.dataUrl,
+              external: true,
+            };
+          }
+          if (args.path.startsWith("node:")) {
             return undefined;
           }
-          dependencies.push(localPath);
-          const resolved = await resolveDependency(localPath);
-          return {
-            path: resolved.dataUrl,
-            external: true,
-          };
+          const parentUrl = pathToFileURL(
+            path.join(args.resolveDir || process.cwd(), "__dejamu_importer__"),
+          ).href;
+          try {
+            const resolvedSpecifier = import.meta.resolve(args.path, parentUrl);
+            return {
+              path: resolvedSpecifier,
+              external: true,
+            };
+          } catch {
+            return undefined;
+          }
         });
       },
     };
@@ -115,6 +132,11 @@ export async function transformModule(
       sourcemap: "inline",
       logLevel: "silent",
       absWorkingDir: process.cwd(),
+      banner: {
+        js: `import { createRequire as __dejamuCreateRequire } from "node:module";const require = __dejamuCreateRequire(${
+          JSON.stringify(entryPath)
+        });`,
+      },
       plugins: [dependencyPlugin],
     });
 

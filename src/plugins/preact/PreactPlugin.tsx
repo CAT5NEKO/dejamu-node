@@ -62,7 +62,8 @@ function shouldProcess(args: OnResolveArgs): boolean {
   }
   return args.kind === "entry-point" &&
     args.namespace === "file" &&
-    /\.[jt]sx$/.test(args.path);
+    /\.[jt]sx$/.test(args.path) &&
+    !/\.xml\.[jt]sx$/.test(args.path);
 }
 
 export const PreactPlugin = (): DejamuPlugin => {
@@ -148,11 +149,13 @@ export const PreactPlugin = (): DejamuPlugin => {
               return {
                 loader: "empty",
                 contents: "",
+                resolveDir: context.paths.rootDir,
               } satisfies OnLoadResult;
             }
             return {
               loader: "tsx",
               contents: jsContent,
+              resolveDir: context.paths.rootDir,
             } satisfies OnLoadResult;
           });
 
@@ -165,7 +168,16 @@ export const PreactPlugin = (): DejamuPlugin => {
 
         build.onLoad(
           { filter: /.*/, namespace: "PreactPlugin" },
-          (args) => args.pluginData as OnLoadResult | undefined,
+          (args) => {
+            const data = args.pluginData as OnLoadResult | undefined;
+            if (!data) {
+              return undefined;
+            }
+            return {
+              ...data,
+              resolveDir: data.resolveDir ?? DejamuContext.current.paths.rootDir,
+            };
+          },
         );
       },
     },

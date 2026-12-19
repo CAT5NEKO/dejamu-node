@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -18,9 +18,7 @@ export async function initProject(
   await cp(templatesDirectory, target, { recursive: true });
 
   const packageJsonPath = path.join(target, "package.json");
-  const rawPackageJson = await import("node:fs/promises").then((fs) =>
-    fs.readFile(packageJsonPath, "utf-8")
-  );
+  const rawPackageJson = await readFile(packageJsonPath, "utf-8");
   const packageJson = JSON.parse(rawPackageJson) as {
     name?: string;
     [key: string]: unknown;

@@ -1,37 +1,32 @@
 import path from "node:path";
-import { posix } from "node:path";
 import { DejamuContext } from "../core/context/index.ts";
-import { createAssetProcessingContext } from "../features/asset-pipeline/process-asset.ts";
-import type { AssetProcessingContext } from "../features/asset-pipeline/process-asset.ts";
 import {
+  copyAssetFile,
+} from "../features/asset-pipeline/copy.ts";
+import {
+  createAssetProcessingContext,
   executeAllCopyTasks,
   processAsset as processAssetCore,
   processFileAsset,
   processRelativeAsset,
 } from "../features/asset-pipeline/process-asset.ts";
+import type { AssetProcessingContext } from "../features/asset-pipeline/process-asset.ts";
 import { unwrap } from "../shared/types/result.ts";
 
 function getAssetContext(): AssetProcessingContext {
   return DejamuContext.current.features.assets;
 }
 
-export function initializeAssets(
-  outputDirectory?: string,
-  projectRoot?: string,
-): void {
+export function initializeAssets(outputDirectory?: string): void {
   const context = DejamuContext.current;
-  const rootDir = context.paths.rootDir;
   context.features.assets = createAssetProcessingContext({
-    rootDir,
+    rootDir: context.paths.rootDir,
     outputDirectory: outputDirectory
-      ? path.resolve(rootDir, outputDirectory)
+      ? path.resolve(context.paths.rootDir, outputDirectory)
       : context.paths.outDir,
     url: context.paths.url,
     runtime: {
       copyFile: async (source, destination, outDir) => {
-        const { copyAssetFile } = await import(
-          "../features/asset-pipeline/copy.ts"
-        );
         await copyAssetFile(source, destination, outDir);
       },
       runTask: async (task) => {
@@ -41,9 +36,6 @@ export function initializeAssets(
       },
     },
   });
-  if (projectRoot) {
-    void projectRoot;
-  }
 }
 
 export function asset(source: string): string {
@@ -89,8 +81,4 @@ export function publicUrl(relativePath: string): string {
   return DejamuContext.current.paths.url.url(
     relativePath.replaceAll("\\", "/").replace(/^\/+/, ""),
   );
-}
-
-export function joinPublicUrl(relativePath: string): string {
-  return posix.normalize(relativePath.replaceAll("\\", "/"));
 }

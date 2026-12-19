@@ -9,7 +9,7 @@ import { assetFromFile } from "../../asset.ts";
 const require = createRequire(import.meta.url);
 
 export function HljsPlugin(
-  { theme = "github-dark-dimmed" }: { theme?: string },
+  { theme = "github-dark-dimmed" }: { theme?: string } = {},
 ): MarkdownExtension {
   return {
     onRender() {

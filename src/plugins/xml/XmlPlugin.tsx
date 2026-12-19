@@ -44,7 +44,7 @@ export const XmlPlugin = (): DejamuPlugin => {
           const defaultOutput = context.resolvePageOutput(sourcePath);
           const xmlRelative = defaultOutput.outputRelative.replace(
             /\.html$/,
-            ".xml",
+            "",
           );
           const output = {
             ...defaultOutput,
