@@ -1,6 +1,18 @@
 MIT License
 
+Original work (Dejamu)
 Copyright (c) 2025 ikasoba
+
+Fork modifications (DejamuNode)
+Copyright (c) 2026 CAT5NEKO
+
+This project is a fork of Dejamu (https://github.com/ikasoba/dejamu).
+The original work is Copyright (c) 2025 ikasoba and is licensed under the MIT License.
+This fork inherits and retains the original MIT License for the original work.
+The fork maintainer has modified the code for personal use within the scope of the inherited MIT License and shares this fork under the same terms.
+To the fullest extent permitted by applicable law, the fork maintainer waives copyright and related rights in the fork modifications and dedicates those modifications to the public domain.
+This waiver does not affect the original work or its MIT License.
+If such a waiver is not effective under applicable law, the fork modifications are licensed under the MIT License below.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -1,24 +1,22 @@
-<h1>
-  <p align="center">
-  Dejamu 🛌
-  </p>
-</h1>
+# DejamuNode
 
-<p align="center">
-Small Static Site Generator for Deno.
-</p>
+いかそばリスペクト  
+Dejamuのパス構造や機能は残しつつNode26以上で動作する静的サイトジェネレーターです。  
+Preact による SSR、islands ハイドレーション、Markdown、Twind、PostCSS、XML、仮想ファイルに対応しています。
 
-# Initialize the site
+## 導入
+
 ```sh
-deno run -rA https://raw.githubusercontent.com/ikasoba/dejamu/main/scripts/init.ts
+npm install dejamu-node
+npx dejamu init
+npm run build
+npm run serve
 ```
 
-# Build the site
-```sh
-deno task build
-```
+`dejamu init` は空のディレクトリに `package.json`、`tsconfig.json`、`dejamu.config.ts`、サンプルページを生成します。  
+詳細は[docs/guide.md](docs/guide.md) を参照してください。  
 
-# Start the local server
-```sh
-deno task serve
-```
+## ライセンス
+
+MIT License。  
+元の Dejamu の著作権表示を `LICENSE` に保持しています。
