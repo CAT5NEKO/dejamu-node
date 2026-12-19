@@ -5,11 +5,11 @@ import {
   encodePathSegments,
   normalizeBasePath,
   PublicPathResolver,
-} from "../../dist/core/config/paths.js";
+} from "../../src/core/config/paths.ts";
 import {
   createProjectPaths,
   resolvePageOutput,
-} from "../../dist/core/paths.js";
+} from "../../src/core/paths.ts";
 
 test("normalizeBasePath normalizes root and subpaths", () => {
   assert.equal(normalizeBasePath(undefined), "/");
