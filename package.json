@@ -83,7 +83,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "npm run build && node --test",
+    "test": "npm run build && node --test \"test/**/*.test.ts\"",
+    "prepack": "npm run build",
     "check:comments": "node scripts/check-comments.ts",
     "check": "npm run typecheck && npm run check:comments"
   },
