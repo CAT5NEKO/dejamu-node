@@ -117,12 +117,3 @@ npm run build
 ```
 
 Node.js 26以上が必要です。コード内にコメントを書かないルールがあり、`npm run check:comments`で検査します。
-
-## Deno版からの移行
-
-- `deno.json`、`depm.json`、`deno task`を削除し、Node.js 26とnpmを使う。
-- `npm:`指定やimport mapを削除し、npmパッケージを通常のimportに変更する。
-- `dejamu/...`のimportを`dejamu-node/...`に変更する。
-- `dejamu.config.ts`は`defineConfig`を使ったNodeのESMとして記述する。
-- 設定やページのTSXはNode.js 26とesbuildで扱うため、`tsx`は不要になった。
-- Nikki固有のRSSプラグイン、TwindComponentPlugin、個人コンポーネントは含まない。
